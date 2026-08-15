@@ -1,0 +1,702 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: #f6f7f9;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: #171717;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.app {
+    width: 100%;
+
+    padding: 35px;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(400px, 1fr)
+        minmax(400px, 1fr)
+        350px;
+
+    gap: 24px;
+
+    align-items: start;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    background: white;
+
+    border: 1px solid #e4e4e4;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.04);
+
+    padding: 28px;
+}
+
+
+/* =========================
+   LEFT FORM
+========================= */
+
+.form-card {
+    min-height: 680px;
+}
+
+.title-area h1 {
+    font-size: 28px;
+
+    margin: 0 0 25px;
+
+    font-weight: 700;
+}
+
+.title-area p {
+    margin: 0 0 22px;
+
+    font-size: 18px;
+
+    color: #333;
+}
+
+
+.form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+
+.input-box {
+    width: 100%;
+
+    height: 67px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    border: 1px solid #e2e2e2;
+
+    border-radius: 11px;
+
+    padding: 0 17px;
+
+    transition: 0.2s;
+
+    background: #fff;
+}
+
+.input-box:focus-within {
+    border-color: #2777ed;
+
+    box-shadow:
+        0 0 0 3px rgba(39, 119, 237, 0.1);
+}
+
+.icon {
+    width: 25px;
+
+    font-size: 20px;
+
+    opacity: 0.65;
+}
+
+.input-box input {
+    border: none;
+
+    outline: none;
+
+    width: 100%;
+
+    height: 100%;
+
+    font-size: 17px;
+
+    background: transparent;
+}
+
+.input-box input::placeholder {
+    color: #444;
+}
+
+
+/* =========================
+   GENERATE BUTTON
+========================= */
+
+.generate-btn {
+    margin-top: 10px;
+
+    width: 100%;
+
+    height: 65px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #2777ed;
+
+    color: white;
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.generate-btn:hover {
+    background: #1666d9;
+
+    transform: translateY(-1px);
+}
+
+.generate-btn:active {
+    transform: scale(0.99);
+}
+
+
+/* =========================
+   QR CARD
+========================= */
+
+.qr-card {
+    min-height: 680px;
+}
+
+.qr-card h2 {
+    font-size: 26px;
+
+    margin: 0 0 20px;
+}
+
+
+/* QR */
+
+.qr-wrapper {
+    width: 100%;
+
+    min-height: 350px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 1px solid #eeeeee;
+
+    border-radius: 14px;
+
+    background: #fff;
+
+    padding: 25px;
+}
+
+#qrcode {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+#qrcode img,
+#qrcode canvas {
+    width: 300px !important;
+    height: 300px !important;
+
+    max-width: 100%;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.actions {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin-top: 15px;
+}
+
+.action-btn {
+    height: 55px;
+
+    background: white;
+
+    border: 1px solid #dedede;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.action-btn:hover {
+    background: #f5f5f5;
+
+    border-color: #c7c7c7;
+}
+
+.action-btn span {
+    margin-right: 8px;
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   VCARD
+========================= */
+
+.vcard-title {
+    margin-top: 25px;
+
+    margin-bottom: 10px;
+
+    font-size: 17px;
+
+    font-weight: 600;
+}
+
+#vcardPreview {
+    margin: 0;
+
+    width: 100%;
+
+    min-height: 210px;
+
+    padding: 16px;
+
+    border-radius: 10px;
+
+    background: #202124;
+
+    color: #f4f4f4;
+
+    font-family: Consolas, monospace;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+
+    white-space: pre-wrap;
+
+    overflow-x: auto;
+}
+
+
+/* =========================
+   PHONE
+========================= */
+
+.phone-area {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: flex-start;
+}
+
+.phone {
+    width: 315px;
+
+    height: 650px;
+
+    border: 9px solid #111;
+
+    border-radius: 45px;
+
+    background: #111;
+
+    padding: 5px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.25);
+
+    position: relative;
+}
+
+.phone-notch {
+    position: absolute;
+
+    width: 105px;
+
+    height: 24px;
+
+    background: #111;
+
+    top: 3px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 0 0 16px 16px;
+
+    z-index: 5;
+}
+
+.phone-screen {
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 34px;
+
+    background: #fff;
+
+    overflow: hidden;
+}
+
+
+/* STATUS */
+
+.status-bar {
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 23px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* PROFILE */
+
+.profile {
+    text-align: center;
+
+    padding: 12px 12px 0;
+}
+
+.avatar {
+    width: 82px;
+
+    height: 82px;
+
+    border-radius: 50%;
+
+    background: #e1e3e6;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: auto;
+
+    font-size: 43px;
+
+    color: #777;
+}
+
+.profile h3 {
+    margin: 10px 0 15px;
+
+    font-size: 23px;
+}
+
+
+/* PHONE ACTIONS */
+
+.phone-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 4px;
+}
+
+.phone-actions div {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: #2678e8;
+}
+
+.phone-actions span {
+    font-size: 20px;
+}
+
+.phone-actions small {
+    font-size: 9px;
+}
+
+
+/* CONTACT */
+
+.contact-info {
+    margin-top: 14px;
+
+    padding: 0 18px;
+}
+
+.contact-row {
+    border-bottom: 1px solid #e6e6e6;
+
+    padding: 8px 0;
+}
+
+.contact-row label {
+    display: block;
+
+    font-size: 10px;
+
+    color: #555;
+
+    margin-bottom: 4px;
+}
+
+.contact-row strong {
+    display: block;
+
+    color: #2878df;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+}
+
+
+/* PHONE BOTTOM */
+
+.phone-bottom {
+    padding: 8px 18px;
+}
+
+.phone-bottom button {
+    display: block;
+
+    border: none;
+
+    background: transparent;
+
+    color: #2777df;
+
+    font-size: 11px;
+
+    padding: 6px 0;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   PROCESS
+========================= */
+
+.process {
+    width: calc(100% - 70px);
+
+    margin: 0 35px 35px;
+
+    padding: 22px 30px;
+
+    background: white;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-around;
+
+    gap: 20px;
+}
+
+.process-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    font-size: 15px;
+
+    color: #333;
+
+    line-height: 1.4;
+}
+
+.process-icon {
+    font-size: 30px;
+
+    min-width: 42px;
+
+    text-align: center;
+}
+
+.arrow {
+    color: #bbb;
+
+    font-size: 35px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1200px) {
+
+    .app {
+        grid-template-columns:
+            1fr
+            1fr;
+    }
+
+    .phone-area {
+        grid-column: 1 / -1;
+    }
+
+    .phone {
+        width: 330px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 750px) {
+
+    .app {
+        grid-template-columns: 1fr;
+
+        padding: 15px;
+
+        gap: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .form-card,
+    .qr-card {
+        min-height: auto;
+    }
+
+    .title-area h1 {
+        font-size: 23px;
+    }
+
+    .qr-wrapper {
+        min-height: 300px;
+    }
+
+    #qrcode img,
+    #qrcode canvas {
+        width: 240px !important;
+        height: 240px !important;
+    }
+
+    .phone-area {
+        grid-column: auto;
+    }
+
+    .phone {
+        width: 300px;
+
+        height: 620px;
+    }
+
+    .process {
+        width: calc(100% - 30px);
+
+        margin: 0 15px 20px;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+
+        align-self: center;
+    }
+
+    .process-item {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .actions {
+        grid-template-columns: 1fr;
+    }
+
+    .phone {
+        width: 280px;
+    }
+
+    .input-box {
+        height: 60px;
+    }
+}
